@@ -1,0 +1,235 @@
+<mvc:View controllerName="tmform.controller.ScreenForm"
+    xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+    xmlns:core="sap.ui.core"
+	xmlns:f="sap.ui.layout.form"
+    xmlns:t="sap.ui.table"
+    xmlns:r="sap.m.RadioButton"
+    xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+    xmlns:ui="sap.ui.unified"
+    xmlns="sap.m">
+    <Page id="page" title="{i18n>title}">
+        <VBox id="VBox" class="sapUiSmallMargin">
+            <f:Form id="form" editable="true">
+                <f:title>
+                    <core:Title id="title" text="Abertura de Ticket"></core:Title>
+                </f:title>
+
+                <f:layout>
+                    <f:ResponsiveGridLayout id="ResponsiveGridLayout" 
+                                            labelSpanXL="3"
+                                            labelSpanL="3" 
+                                            labelSpanM="3" 
+                                            labelSpanS="12"
+                                            adjustLabelSpan="false" 
+                                            emptySpanXL="4"
+                                            emptySpanL="4" 
+                                            emptySpanM="4"
+                                            emptySpanS="0"
+                                            columnsXL="1" 
+                                            columnsL="1" 
+                                            columnsM="1" 
+                                            singleContainerFullSize="false"/>
+                </f:layout>
+                <f:formContainers>
+                    <f:FormContainer id="formContainer">
+                        <f:formElements>
+                            <f:FormElement id="formETipoChamado"  label="{i18n>tipoChamado}">
+                                <RadioButtonGroup
+                                    id="rbgTipoChamado"
+                                    select="rgbSTipoChamado" columns="3" selectedIndex="0">
+                                    <buttons>
+                                        <RadioButton id="rAnalise" text="{i18n>analise}" class="sapUiTinyMarginEnd"/>
+                                        <RadioButton id="rEstimativa" text="{i18n>estimativa}" class="sapUiTinyMarginEnd" />
+                                        <RadioButton id="rExecucao" text="{i18n>execucao}" />
+                                    </buttons>
+                                </RadioButtonGroup>  
+                            </f:FormElement>
+                            <f:FormElement id="formEAcao" label="{i18n>acao}">
+                                <f:fields>
+                                    <Select id="sAcao" selectedKey="{/Acao}" required="true" width="60%"
+                                    items="{
+											path: '/TM_ACAOSet',
+											sorter: {
+												path: 'Descricao'
+											}
+										}">
+                                        <core:Item
+											text="{Descricao}" 
+											key="{Acao}" />
+                                    </Select>
+                                </f:fields>
+                            </f:FormElement>
+                            <f:FormElement id="formECliente" label="{i18n>cliente}">
+                                <f:fields>
+                                    <Select id="sCliente" selectedKey="{/Cliente}" required="true" width="60%" 
+                                    items="{
+											path: '/TM_CLIENTESet',
+											sorter: {
+												path: 'Cliente'
+											}
+										}">
+
+                                        <core:Item
+											text="{Cliente}" 
+											key="{Cliente}" />
+                                    </Select>
+                                </f:fields>
+                            </f:FormElement>
+                            <f:FormElement id="formEIdChamado" label="{i18n>idChamado}">
+                                <f:fields>
+                                    <Input id="iIdChamado" value="{/IdChamado}" required="true" width="60%" type="Text" />
+                                </f:fields>
+                            </f:FormElement>
+                            <f:FormElement id="formEAmbiente" label="{i18n>ambiente}">
+                                <f:fields>
+                                    <Select id="sAmbiente" selectedKey="{/Ambiente}" width="60%" change="onAmbienteChange">
+                                        <items>
+                                            <core:Item text="" key=""/>
+                                            <core:Item text="{i18n>dev}" key="DEV"/>
+											<core:Item text="{i18n>qas}" key="QAS"/>
+                                            <core:Item text="{i18n>prd}" key="PRD"/>
+                                        </items>
+                                    </Select>
+                                </f:fields>
+                            </f:FormElement>
+                            <f:FormElement id="formESolicitante" label="{i18n>solicitante}">
+                                <f:fields>
+                                    <Input id="iSolicitante" width="60%"/>
+                                </f:fields>
+                            </f:FormElement>
+                            <f:FormElement id="formETecnologia" label="{i18n>tecnologia}">
+                                <f:fields>
+                                    <Select id="sTecnologia" selectedKey="{/Tecnologia}" width="60%" 
+                                    items="{
+											path: '/TM_TECHSet',
+											sorter: {
+												path: 'Tecnologia'
+											}
+										}">
+                                        <core:Item
+                                                text="{Tecnologia}" 
+                                                key="{Tecnologia}" />
+                                    </Select>
+                                </f:fields>
+                            </f:FormElement>
+                            <f:FormElement id="formEModulo" label="{i18n>modulo}">
+                                <f:fields>
+                                    <Select id="sModulo" selectedKey="{/Modulo}" width="60%" 
+                                    items="{
+											path: '/TM_MODULOSet',
+											sorter: {
+												path: 'Modulo'
+											}
+										}">
+                                        <core:Item
+                                                text="{Modulo}" 
+                                                key="{Modulo}" />
+                                    </Select>
+                                </f:fields>
+                            </f:FormElement>
+                            <f:FormElement id="formEEmAtendimento" label="{i18n>emAtendimento}" >
+                                <f:fields>
+                                    <Select id="sEmAtendimento" selectedKey="{/EmAtendimento}" width="60%" change="onEmAtendimentoChange">
+                                        <items>
+                                            <core:Item text="" key=""/>
+                                            <core:Item text="{i18n>sim}" key="S"/>
+                                            <core:Item text="{i18n>nao}" key="N"/>
+                                        </items>
+                                    </Select>
+                                </f:fields>
+                            </f:FormElement>
+                            <f:FormElement id="formEComplexidade" label="{i18n>complexidade}">
+                                <f:fields>
+                                    <Select id="sComplexidade" selectedKey="{/Complexidade}" width="60%">
+                                        <items>
+                                            <core:Item text="" key=""/>
+                                            <core:Item text="{i18n>muitoBaixa}" key="{i18n>muitoBaixa}"/>
+											<core:Item text="{i18n>baixa}" key="{i18n>baixa}"/>
+                                            <core:Item text="{i18n>media}" key="{i18n>media}"/>
+                                            <core:Item text="{i18n>alta}" key="{i18n>alta}"/>
+                                            <core:Item text="{i18n>muitoAlta}" key="{i18n>muitoAlta}"/>
+                                        </items>
+                                    </Select>
+                                </f:fields>
+                            </f:FormElement>
+                            <f:FormElement id="formEPrioridade" label="{i18n>prioridade}">
+                                <f:fields>
+                                    <Select id="sPrioridade" selectedKey="{/Prioridade}" width="60%">
+                                        <items>
+                                            <core:Item text="" key=""/>
+                                            <core:Item text="{i18n>P1}" key="P1"/>
+											<core:Item text="{i18n>P2}" key="P2"/>
+                                            <core:Item text="{i18n>P3}" key="P3"/>
+                                            <core:Item text="{i18n>P4}" key="P4"/>
+                                            <core:Item text="{i18n>P5}" key="P5"/>
+                                        </items>
+                                    </Select>
+                                </f:fields>
+                            </f:FormElement>
+                            <f:FormElement id="formEAnexo" label="{i18n>anexo}">
+                                <f:fields>
+                                    <ui:FileUploader id="fileUploader" multiple="true" buttonText="Selecionar" width="100%" change="onChangeUpload"/>
+                                </f:fields>
+                                
+                                <!--<f:fields>
+                                    <Input id="iAnexo" width="60%"/>
+                                </f:fields>-->
+                            </f:FormElement>
+                            <f:FormElement id="formECenarioErro" label="{i18n>cenarioErro}">
+                                <f:fields>
+                                    <Input id="iCenarioErro" width="100%"/>
+                                </f:fields>
+                            </f:FormElement>
+                            <f:FormElement id="formECenarioSucesso" label="{i18n>cenarioSucesso}">
+                                <f:fields>
+                                    <Input id="iCenarioSucesso" width="100%" value="{/CenarioSucesso}"/>
+                                </f:fields>
+                            </f:FormElement>
+                            <f:FormElement id="formEAcessoProdutivo" label="{i18n>acessoProdutivo}">
+                                <f:fields>
+                                    <Select id="sAcessoProdutivo" selectedKey="{/AcessoProdutivo}" width="60%">
+                                        <items>
+                                            <core:Item text="" key=""/>
+                                            <core:Item text="{i18n>sim}" key="S"/>
+                                            <core:Item text="{i18n>nao}" key="N"/>
+                                        </items>
+                                    </Select>
+                                </f:fields>
+                            </f:FormElement>
+                            <f:FormElement id="formEConsultorTecnico" label="{i18n>consultorTecnico}">
+                                <f:fields>
+                                    <Select id="sConsultorTecnico" selectedKey="{/ConsultorTecnico}" width="60%" 
+                                    items="{
+											path: '/TM_CONSUL_TECSet'			
+										}">
+                                        <core:Item
+                                                text="{ConsultorTecnico}" 
+                                                key="{ConsultorTecnico}" />
+                                    </Select>
+                                </f:fields>
+                            </f:FormElement>
+                            <f:FormElement>
+                                <f:fields>
+                                    <HBox width="100%" justifyContent="End" class="sapUiSmallMarginTop">
+                                        <Button
+                                            text="{i18n>limpar}"
+                                            icon="sap-icon://BusinessSuiteInAppSymbols/icon-exclude-segment"
+                                            type="Neutral"
+                                            press="onClearPress"
+                                            class="sapUiSmallMarginEnd" /> 
+                                    <Button
+                                            text="{i18n>salvar}"
+                                            icon="sap-icon://save"
+                                            type="Emphasized"
+                                            press="onSave" />
+                                    </HBox>
+                                </f:fields>
+                            </f:FormElement>
+                        </f:formElements>                   
+                    </f:FormContainer>
+                </f:formContainers>
+            </f:Form>
+        </VBox>
+    
+    </Page>
+</mvc:View>
